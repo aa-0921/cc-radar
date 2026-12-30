@@ -26,6 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 既定では起動時点のコミットが固定される。前の回を待っていた回が古い last_sent.json を
+          # 読んで二重送信するので、実行時点のブランチ先頭を取り出す
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
